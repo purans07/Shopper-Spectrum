@@ -70,4 +70,4 @@ def optional(fn):
         fn()
     except Exception:
         logging.exception("Optional report unavailable")
-        st.warning("This report is unavailable. Restore the corresponding local analysis file.")
+        st.warning("This aggregate chart is unavailable in the public deployment.")
