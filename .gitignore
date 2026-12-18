@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.streamlit/
+*.pyc
+data/raw/
+data/processed/
+models/
+*.csv
+*.joblib
+*.npz
+*.json

@@ -1,0 +1,15 @@
+.stMainBlockContainer{padding-top:3.8rem;padding-bottom:3rem;max-width:1620px}
+h1{font-size:clamp(1.65rem,3vw,2.15rem)!important;letter-spacing:-.04em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:14px}
+.tile,.panel{background:white;border:1px solid #E2E8F0;border-radius:15px;padding:18px;box-shadow:0 3px 9px #0f172a05;overflow-wrap:anywhere}
+.tile small,.panel small{color:#52657b;font-weight:500;font-size:.84rem}
+.tile strong{display:block;font-size:1.72rem;letter-spacing:-.04em;margin-top:6px}
+.tile b{float:right;background:#eef2ff;color:#4f46e5;padding:6px;border-radius:10px;display:flex}
+.panel{border-left:4px solid var(--accent,#2563EB)}
+.brand{display:flex;gap:12px;align-items:center;font-weight:700;font-size:1.15rem}
+.brand img{width:42px}
+[data-testid=stSidebar] button{justify-content:flex-start}
+[data-testid=stSidebar] button p{font-size:.89rem}
+[data-testid=stSidebar] button:hover{background:#334155;color:white}
+[data-testid=stSidebar] [data-testid=stCaptionContainer]{color:#cbd5e1}
+@media(max-width:850px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:12px}.tile strong{font-size:1.35rem}.tile b{display:none}.stMainBlockContainer{padding-inline:1rem}}
