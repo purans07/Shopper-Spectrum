@@ -1,0 +1,163 @@
+{
+  "model_version": "1.0.0",
+  "shape": [
+    4338,
+    6
+  ],
+  "metrics": {
+    "Inertia": 3241.9397452592393,
+    "Iterations": 17,
+    "ActualClusters": 4,
+    "ClusterSizes": [
+      939,
+      1448,
+      558,
+      1393
+    ],
+    "MinSize": 558,
+    "MaxSize": 1448,
+    "MinPct": 12.863070539419088,
+    "MaxPct": 33.379437528815124,
+    "SizeRatio": 2.5949820788530467,
+    "TinyClusterFlag": false,
+    "IterationLimitReached": false,
+    "Silhouette": 0.38049489006859416,
+    "DaviesBouldin": 0.8574725507430034,
+    "CalinskiHarabasz": 4354.638507279489,
+    "NegativeSilhouetteCount": 26,
+    "NegativeSilhouettePct": 0.599354541263255
+  },
+  "mapping": {
+    "0": "At-Risk",
+    "2": "High-Value",
+    "1": "Regular",
+    "3": "Occasional"
+  },
+  "frequency_sum": 18532,
+  "monetary_sum": 8911407.904,
+  "reload_predictions_equal": true,
+  "phase5_comparison_passed": true,
+  "phase5_stability": {
+    "InitializationMeanARI": 0.990316506866054,
+    "InitializationMedianARI": 0.9919935811132412,
+    "InitializationMinARI": 0.9803659700808256,
+    "InitializationSDARI": 0.0065938776277514,
+    "SubsamplingMeanARI": 0.9731066168034368,
+    "SubsamplingMedianARI": 0.9833879990342184,
+    "SubsamplingMinARI": 0.8977379558726362,
+    "SubsamplingSDARI": 0.0295722910005145,
+    "WorstSensitivityARI": 0.9795144961467253
+  },
+  "segment_distribution": [
+    {
+      "ClusterID": 0,
+      "Segment": "At-Risk",
+      "Customers": 939,
+      "CustomerSharePct": 21.645919778699863
+    },
+    {
+      "ClusterID": 1,
+      "Segment": "Regular",
+      "Customers": 1448,
+      "CustomerSharePct": 33.37943752881512
+    },
+    {
+      "ClusterID": 2,
+      "Segment": "High-Value",
+      "Customers": 558,
+      "CustomerSharePct": 12.863070539419086
+    },
+    {
+      "ClusterID": 3,
+      "Segment": "Occasional",
+      "Customers": 1393,
+      "CustomerSharePct": 32.11157215306593
+    }
+  ],
+  "business_insights": [
+    {
+      "topic": "Largest segment",
+      "observation": "Regular: 1,448 customers (33.38%).",
+      "interpretation": "This is the largest identifiable customer group.",
+      "proposed_action": "Review loyalty and repeat-purchase support at this scale.",
+      "limitation": "Membership is descriptive, not a causal marketing effect."
+    },
+    {
+      "topic": "Smallest segment",
+      "observation": "High-Value: 558 customers (12.86%).",
+      "interpretation": "The smallest group can still have substantial value.",
+      "proposed_action": "Compare customer share and gross spending before allocating attention.",
+      "limitation": "Customer counts do not measure profitability."
+    },
+    {
+      "topic": "Gross value concentration",
+      "observation": "High-Value contributes 5,584,207.87 (62.66%) Gross Purchase Value.",
+      "interpretation": "Gross purchases are concentrated.",
+      "proposed_action": "Consider service continuity and account-retention review.",
+      "limitation": "Returns/cancellations have not been reconciled."
+    },
+    {
+      "topic": "Customer versus spending share",
+      "observation": "High-Value holds 12.86% of customers versus 62.66% of gross value.",
+      "interpretation": "Contribution differs markedly from population share.",
+      "proposed_action": "Evaluate relevant VIP/loyalty proposals.",
+      "limitation": "This is not lifetime value or net revenue."
+    },
+    {
+      "topic": "Purchase frequency",
+      "observation": "High-Value mean Frequency 16.03; median 12; total invoices 8,947.",
+      "interpretation": "Frequent purchase histories distinguish this group.",
+      "proposed_action": "Consider relevant early-access or repeat-order support.",
+      "limitation": "Invoice frequency is not purchase satisfaction."
+    },
+    {
+      "topic": "Longest inactivity",
+      "observation": "At-Risk median Recency 255 days; mean 258.83.",
+      "interpretation": "Purchases are older relative to the dataset endpoint.",
+      "proposed_action": "Consider feedback and re-engagement pilots.",
+      "limitation": "Inactivity is not confirmed churn; seasonality/history coverage may matter."
+    },
+    {
+      "topic": "Regular development",
+      "observation": "Regular median Frequency 4, median Monetary 1,339.43; gross value share 27.11%.",
+      "interpretation": "Moderate repeat histories provide a development hypothesis.",
+      "proposed_action": "Test loyalty points and relevant cross-selling offers.",
+      "limitation": "No campaign uplift has been measured."
+    },
+    {
+      "topic": "Occasional conversion",
+      "observation": "Occasional: 1,393 customers, median Frequency 1, median Recency 50 days.",
+      "interpretation": "Low invoice frequency is distinct from long inactivity.",
+      "proposed_action": "Consider relevant second-purchase incentives.",
+      "limitation": "A single purchase can still be intentional or seasonal."
+    },
+    {
+      "topic": "At-risk contribution",
+      "observation": "At-Risk has 21.65% of customers and 4.08% of gross value.",
+      "interpretation": "Population share alone overstates the current gross contribution of this group.",
+      "proposed_action": "Use measured win-back pilots rather than promised recovery.",
+      "limitation": "Future recovery and net value are unknown."
+    },
+    {
+      "topic": "Average order value",
+      "observation": "High-Value AOV 624.14; Regular 390.98.",
+      "interpretation": "Order-size patterns differ alongside frequency.",
+      "proposed_action": "Review fulfillment/account needs as well as marketing.",
+      "limitation": "AOV is cluster Monetary divided by cluster Frequency, not profit."
+    },
+    {
+      "topic": "Mean versus typical spend",
+      "observation": "High-Value mean Monetary 10,007.54, median 4,628.52.",
+      "interpretation": "Large gross purchases pull the mean above the typical midpoint.",
+      "proposed_action": "Inspect extreme histories and report both statistics.",
+      "limitation": "Some large retained purchases have cancellation-context limitations."
+    },
+    {
+      "topic": "Boundary uncertainty",
+      "observation": "26 customers (0.60%) have negative silhouettes.",
+      "interpretation": "Some hard assignments are less well separated.",
+      "proposed_action": "Review boundary cases before high-impact decisions.",
+      "limitation": "Silhouette is not calibrated confidence or classification accuracy."
+    }
+  ]
+}

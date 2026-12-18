@@ -1,0 +1,147 @@
+{
+  "baseline": {
+    "Rows": 397884,
+    "Columns": 8,
+    "MissingDescriptions": 0,
+    "ExactDuplicates": 5192,
+    "MaxQuantity": 80995,
+    "MaxUnitPrice": 8142.75,
+    "MaxLineValue": 168469.6
+  },
+  "kpis": {
+    "GrossPurchaseValue": 8911407.904,
+    "Transactions": 18532,
+    "Customers": 4338,
+    "Products": 3665,
+    "Countries": 37,
+    "Units": 5167812,
+    "AverageOrderValue": 480.8659563997409,
+    "MedianOrderValue": 303.03999999999996,
+    "AverageCustomerSpend": 2054.2664601198708,
+    "MedianCustomerSpend": 674.485,
+    "AverageDistinctProductsPerInvoice": 20.92817828620764,
+    "AverageUnitsPerInvoice": 278.8588387653788,
+    "AverageTransactionsPerCustomer": 4.272014753342554,
+    "HighestTransactionValue": 168469.6,
+    "HighestCustomerSpend": 280206.02,
+    "DateStart": "2022-12-01 08:26:00",
+    "DateEnd": "2023-12-09 12:50:00"
+  },
+  "concentration": {
+    "rounding": "ceil(N * percentage), at least one customer",
+    "CustomersFor80Pct": 1133,
+    "CustomerPctFor80Pct": 26.11802674043338,
+    "Top1Pct": {
+      "customers": 44,
+      "GrossValueSharePct": 31.998855856660377
+    },
+    "Top5Pct": {
+      "customers": 217,
+      "GrossValueSharePct": 50.378124964797934
+    },
+    "Top10Pct": {
+      "customers": 434,
+      "GrossValueSharePct": 61.37506574628907
+    },
+    "Top20Pct": {
+      "customers": 868,
+      "GrossValueSharePct": 74.61713718676614
+    }
+  },
+  "reconciled_totals": {
+    "invoice": 8911407.904,
+    "customer": 8911407.904,
+    "country": 8911407.904000001,
+    "month": 8911407.904000001,
+    "product": 8911407.904
+  },
+  "product_identity": {
+    "multiple_description_codes": 210,
+    "tie_rule": "Most frequent, then lexicographically smallest description",
+    "exclusions": {
+      "POST": "Postage",
+      "DOT": "DOTCOM postage",
+      "M": "Manual entry",
+      "BANK CHARGES": "Bank charges",
+      "C2": "Carriage",
+      "D": "Discount",
+      "AMAZONFEE": "Amazon fee",
+      "CRUK": "Charity contribution"
+    },
+    "excluded_gross_value": 150341.251,
+    "merchandise_gross_value": 8761066.653
+  },
+  "invoice_conflict_count": 30,
+  "insights": [
+    {
+      "topic": "Market concentration",
+      "observation": "United Kingdom contributes 82.01% of Gross Purchase Value and 89.82% of transactions.",
+      "interpretation": "Activity depends heavily on one recorded market.",
+      "proposed_action": "Review retention and operational resilience in the largest market.",
+      "limitation": "Only identified-customer positive purchases are covered."
+    },
+    {
+      "topic": "International order sizes",
+      "observation": "Netherlands: 285,446.34 Gross Purchase Value; AOV 3,036.66 across 94 invoices and 9 customers.",
+      "interpretation": "Large international orders may merit account-level review.",
+      "proposed_action": "Validate account mix before a market-expansion pilot.",
+      "limitation": "Small customer samples do not establish broad market demand."
+    },
+    {
+      "topic": "Product quantity sensitivity",
+      "observation": "PAPER CRAFT , LITTLE BIRDIE: 80,995 units, 1 invoice(s); largest line contributes 100.00% of its value.",
+      "interpretation": "Headline unit rank can depend on a single extreme order.",
+      "proposed_action": "Review return context before inventory commitments.",
+      "limitation": "The leading extreme purchase has a cancellation candidate; no netting is done."
+    },
+    {
+      "topic": "Broad product reach",
+      "observation": "WHITE HANGING HEART T-LIGHT HOLDER appears in 1,978 distinct invoices.",
+      "interpretation": "Invoice reach complements rankings by units and value.",
+      "proposed_action": "Use reach alongside order sizes when reviewing replenishment.",
+      "limitation": "Recorded reach is not proof of future demand or profit."
+    },
+    {
+      "topic": "Complete-month peak",
+      "observation": "2023-11: 1,161,817.38 Gross Purchase Value and 2,657 invoices.",
+      "interpretation": "Observed activity is higher in this complete calendar month.",
+      "proposed_action": "Review staffing and stock capacity for comparable campaigns.",
+      "limitation": "About one year cannot prove recurring annual seasonality; final December is partial."
+    },
+    {
+      "topic": "Recorded activity timing",
+      "observation": "Peak weekday Friday: 4,032 invoices; peak recorded hour 12:00: 3,129 invoices.",
+      "interpretation": "Recorded invoice creation has time-of-week concentration.",
+      "proposed_action": "Compare these peaks with fulfillment workload before staffing changes.",
+      "limitation": "Timezone and browsing times are unknown; missing activity does not prove closure."
+    },
+    {
+      "topic": "Customer concentration",
+      "observation": "Top 20% (rounded up) contribute 74.62%; 1133 customers (26.12%) reach 80%.",
+      "interpretation": "Spending is concentrated, but the literal 80/20 rule does not hold.",
+      "proposed_action": "Review service continuity for major accounts without assigning segments.",
+      "limitation": "Gross spending includes unreconciled returns and extreme orders."
+    },
+    {
+      "topic": "Mean versus typical order",
+      "observation": "Mean invoice value 480.87; median 303.04.",
+      "interpretation": "Large invoices pull the average above the typical midpoint.",
+      "proposed_action": "Report both statistics in planning dashboards.",
+      "limitation": "The arithmetic mean is not the value of every order."
+    },
+    {
+      "topic": "Typical shopping basket",
+      "observation": "Median basket has 15 distinct products; mean 20.93; mean units 278.86.",
+      "interpretation": "Distinct products, rows and units measure different fulfillment needs.",
+      "proposed_action": "Consider product variety and unit volume separately in packing plans.",
+      "limitation": "Basket size does not establish cross-product affinity."
+    },
+    {
+      "topic": "Extreme invoice exposure",
+      "observation": "Excluding only the two identified invoices reduces Gross Purchase Value by 245,653.20 (2.76%) and AOV to 467.66.",
+      "interpretation": "A small number of purchases affect headline averages and rankings.",
+      "proposed_action": "Carry this sensitivity into future RFM discussions; seek approval before policy changes.",
+      "limitation": "This scenario is not corrected net revenue and is not the selected dataset."
+    }
+  ]
+}

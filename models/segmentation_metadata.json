@@ -1,0 +1,107 @@
+{
+  "model_name": "Shopper Spectrum Customer Segmentation",
+  "model_version": "1.0.0",
+  "algorithm": "KMeans",
+  "training_datetime_utc": "2026-12-15T09:49:17.730275+00:00",
+  "rfm_reference_date": "2023-12-09",
+  "training_customers": 4338,
+  "n_clusters": 4,
+  "feature_order": [
+    "Recency",
+    "Frequency",
+    "Monetary"
+  ],
+  "transformation": {
+    "Recency": "identity",
+    "Frequency": "log1p",
+    "Monetary": "log1p"
+  },
+  "scaling": {
+    "method": "StandardScaler",
+    "with_mean": true,
+    "with_std": true,
+    "mean": [
+      92.05947441217151,
+      1.3455823418447785,
+      6.593627140775707
+    ],
+    "scale": [
+      100.00073611485828,
+      0.6830249359732609,
+      1.2574326702312202
+    ]
+  },
+  "kmeans_parameters": {
+    "algorithm": "lloyd",
+    "copy_x": true,
+    "init": "k-means++",
+    "max_iter": 300,
+    "n_clusters": 4,
+    "n_init": 20,
+    "random_state": 42,
+    "tol": 0.0001,
+    "verbose": 0
+  },
+  "evaluation": {
+    "Inertia": 3241.9397452592393,
+    "Iterations": 17,
+    "ActualClusters": 4,
+    "ClusterSizes": [
+      939,
+      1448,
+      558,
+      1393
+    ],
+    "MinSize": 558,
+    "MaxSize": 1448,
+    "MinPct": 12.863070539419088,
+    "MaxPct": 33.379437528815124,
+    "SizeRatio": 2.5949820788530467,
+    "TinyClusterFlag": false,
+    "IterationLimitReached": false,
+    "Silhouette": 0.38049489006859416,
+    "DaviesBouldin": 0.8574725507430034,
+    "CalinskiHarabasz": 4354.638507279489,
+    "NegativeSilhouetteCount": 26,
+    "NegativeSilhouettePct": 0.599354541263255
+  },
+  "segment_counts": {
+    "Regular": 1448,
+    "Occasional": 1393,
+    "At-Risk": 939,
+    "High-Value": 558
+  },
+  "training_ranges": {
+    "Recency": {
+      "min": 0.0,
+      "max": 373.0
+    },
+    "Frequency": {
+      "min": 1.0,
+      "max": 209.0
+    },
+    "Monetary": {
+      "min": 3.75,
+      "max": 280206.02
+    }
+  },
+  "training_dataset": "data/processed/rfm_features.csv",
+  "training_dataset_sha256": "78fa7446459c4c267a055026b6dd76c1888cdf9addb89acb55499c06d1fdbbad",
+  "approved_phase5_config_sha256": "ae936cd3e21dbd7e881de3b42a78a27bf8d9d4887842179f4f06248b782a193d",
+  "model_sha256": "043114d09060eedaf3390c0dac055cb698f09069fb95652f0228d1033d97744e",
+  "mapping_sha256": "ba4ee86a794c7fc6e85c131fd0d35824ef723fedb1ddb7d87f79a2ab2f136960",
+  "versions": {
+    "python": "3.12.11",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.10.0",
+    "joblib": "1.6.0"
+  },
+  "known_limitations": [
+    "Gross positive purchases, not net revenue or customer lifetime value.",
+    "At-Risk is not confirmed churn; no ground-truth segment labels.",
+    "Moderate separation and customer boundary overlap.",
+    "Cancellation, duplicate and outlier policies influence individual labels.",
+    "Far-out-of-range inputs may be unreliable; no calibrated probabilities."
+  ]
+}

@@ -44,10 +44,8 @@ def render():
             chart(title,trend(d,k))
         export(d.drop(columns=[c for c in d if "MoM" in c]),"monthly activity")
     else:
-        spend=load("data/processed/rfm_features.csv").Monetary.sort_values(ascending=False)
-        chart("Customer spending · log scale",px.histogram(x=np.log10(spend),labels={"x":"log₁₀ gross spending"}))
         d=table("app/basket")
         chart("Invoice values · geometric intervals",px.bar(d,x=np.log10(d.lower),y="invoices",hover_data=["lower","upper"],labels={"x":"log₁₀ invoice value · lower bound"}))
-        chart("Share of spending held by the highest spenders",px.line(x=100*np.arange(1,len(spend)+1)/len(spend),y=100*spend.cumsum()/spend.sum(),labels={"x":"Customers (%)","y":"Gross value (%)"}))
+        st.info("Customer-level RFM distributions are intentionally excluded from the public deployment. The invoice-value distribution below is an aggregate view that preserves privacy.")
         hours()
         export(d,"invoice distribution")

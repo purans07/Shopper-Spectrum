@@ -1,0 +1,1347 @@
+{
+  "model_version": "1.0.0",
+  "implementation_fingerprint": {
+    "src/product_catalog.py": "fd79c5036d58f364e7804e454513c68a65460ae033007f2f97a8262e79182ec8",
+    "src/recommendation_engine.py": "e08e56db3df270918fca9603d33b5f2150341eda20edd09fe9ac384d6a52f063",
+    "src/recommendation_evaluation.py": "2802a43dc412e3d4e32cdbad9de6bd84806f50f542df11760ea82d0f536f7ffc",
+    "data/processed/online_retail_cleaned.csv": "8ce2ddc322d922a94e1dfa7fcb219b66cf9231b0d1b26247d3f8120a179e0229",
+    "src/recommendation_predictor.py": "f3debcbc505f0ba771442bbc5729353fab5a506072c0bbe5b18960c0816b9a9a",
+    "src/recommendation_workflow.py": "8feed8ffb567d37f6a33b525544ab59817fbc2532df1452080a3b9fc94e4b0ba",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0"
+  },
+  "artifact_metadata_sha256": "a532dc48cd2d1c5042dd5f8bf11ae1205bd2bbd1bb139b392a4514017a3a10cf",
+  "report_sha256": {
+    "reports/tables/recommendation/interaction_matrix_statistics.csv": "d7d18447fb0f3cea07a59b6dbc0f5426069b281c21ca70266654356ab0654c4e",
+    "reports/tables/recommendation/product_catalog_summary.csv": "c7068f1c4e971675654dd2feac669849fb0f9c852ad7b436ef12590f482664a4",
+    "reports/tables/recommendation/product_identity_analysis.csv": "2af211dcd896c015879afd921b0557ab183b1dc1db095665dca8b3216ef6706a",
+    "reports/tables/recommendation/recommendation_examples.csv": "f23380a9f33361ac9442a8319316bfcbd33fc579189dc32e8929257559b9c6b7",
+    "reports/tables/recommendation/validation_method_comparison.csv": "d81f083db3e99ca8ec89384c68072743922f68ff1d26fef0a3da3d7647bf8eac",
+    "reports/tables/recommendation/test_evaluation_metrics.csv": "3766704cde0aee8849c3c489d2a579ee3748b5ca7d247d555353feeaa1b93b51",
+    "reports/tables/recommendation/similarity_examples.csv": "ac0bac8a2271c808b195fb53c948957f71f16d1871059714eab7ca668b7855ad",
+    "reports/tables/recommendation/description_normalization_changes.csv": "64a242ceafe06f5bca76b3633313b3a0a0c90c65f6c095ef50c87e3fa96d796c",
+    "reports/tables/recommendation/shared_product_names.csv": "a71bdeb78701979be36088855501a7823543de5b299e9da8237da4f399473c2a",
+    "reports/tables/recommendation/merchandise_exclusions.csv": "3011665fefb05ed379d8450bd0b08b51ef4aef309e00faee898ff6dfda5ed279",
+    "reports/tables/recommendation/recommendation_coverage.csv": "416f113e5027c76867260e037fa84c4c8479ae2d9b469b33aec406608bb0ab49"
+  },
+  "product_identity": {
+    "OriginalProducts": 3665,
+    "MultipleOriginalDescriptions": 210,
+    "MultipleNormalizedDescriptions": 205,
+    "NormalizedNamesWithMultipleCodes": 28,
+    "SingleCustomerProductsBeforeFiltering": 179,
+    "NormalizationCollapsesCodes": [
+      "21243",
+      "22383",
+      "22932",
+      "23020",
+      "23086",
+      "23240"
+    ],
+    "RequestedDuplicateNames": {
+      "BATHROOM METAL SIGN": [
+        "21171",
+        "82580"
+      ],
+      "COLOURING PENCILS BROWN TUBE": [
+        "10133",
+        "10135"
+      ],
+      "HEART T-LIGHT HOLDER": [
+        "21814",
+        "85118"
+      ],
+      "SET OF 4 FAIRY CAKE PLACEMATS": [
+        "84509B",
+        "84509G"
+      ]
+    },
+    "SharedNames": {
+      "bathroom metal sign": [
+        "21171",
+        "82580"
+      ],
+      "cherry blossom decorative flask": [
+        "84279B",
+        "84279P"
+      ],
+      "colouring pencils brown tube": [
+        "10133",
+        "10135"
+      ],
+      "columbian candle rectangle": [
+        "72131",
+        "72133"
+      ],
+      "columbian candle round": [
+        "72127",
+        "72128",
+        "72130"
+      ],
+      "columbian cube candle": [
+        "72132",
+        "72134"
+      ],
+      "eau de nile jewelled photoframe": [
+        "85023B",
+        "85024B"
+      ],
+      "french floral cushion cover": [
+        "20837",
+        "20840"
+      ],
+      "french lattice cushion cover": [
+        "20835",
+        "20838"
+      ],
+      "french paisley cushion cover": [
+        "20836",
+        "20839"
+      ],
+      "frosted white base": [
+        "79403",
+        "79406"
+      ],
+      "heart t-light holder": [
+        "21814",
+        "85118"
+      ],
+      "metal sign,cupcake single hook": [
+        "82613A",
+        "82613B",
+        "82613C"
+      ],
+      "paper lantern 9 point snow star": [
+        "23040",
+        "23041"
+      ],
+      "pink butterfly cushion cover": [
+        "84905",
+        "84906"
+      ],
+      "pink fairy cake cushion cover": [
+        "47585A",
+        "47586A"
+      ],
+      "pink flock glass candleholder": [
+        "79329",
+        "79331"
+      ],
+      "pink flowers rabbit easter": [
+        "35909B",
+        "35910B"
+      ],
+      "pink jewelled photo frame": [
+        "84708B",
+        "84712B"
+      ],
+      "retro plastic 70's tray": [
+        "79190A",
+        "79192A"
+      ],
+      "retro plastic daisy tray": [
+        "79190D",
+        "79191D"
+      ],
+      "retro plastic polka tray": [
+        "79190B",
+        "79191B"
+      ],
+      "rose du sud cushion cover": [
+        "20997",
+        "21003"
+      ],
+      "round blue clock with sucker": [
+        "81952B",
+        "81953B"
+      ],
+      "set of 4 fairy cake placemats": [
+        "84509B",
+        "84509G"
+      ],
+      "square cherry blossom cabinet": [
+        "84665",
+        "84666"
+      ],
+      "storage tin vintage leaf": [
+        "23235",
+        "23244"
+      ],
+      "white bamboo ribs lampshade": [
+        "40001",
+        "40003"
+      ]
+    }
+  },
+  "filtering": {
+    "OriginalProducts": 3665,
+    "ExcludedProducts": 5,
+    "ExcludedRows": 1544,
+    "EligibleProducts": 3660,
+    "Customers": 4334,
+    "RemainingRows": 396340,
+    "RemainingDistinctInvoices": 18402,
+    "RemainingUniqueCustomerProductInteractions": 266224,
+    "ExcludedGrossPurchaseValue": 150341.251
+  },
+  "matrix_statistics": {
+    "Customers": 4334,
+    "Products": 3660,
+    "NonzeroInteractions": 266224,
+    "Rows": 4334,
+    "Columns": 3660,
+    "Dtype": "int32",
+    "Density": 0.016783294373375092,
+    "Sparsity": 0.9832167056266249,
+    "DenseMemoryBytesSameDtype": 63449760,
+    "DenseFloat64Bytes": 126899520,
+    "SparseMemoryBytes": 2147132,
+    "MemorySavingsPct": 96.61601241675304
+  },
+  "single_customer_merchandise_products": 178,
+  "evaluation": {
+    "selected_policy": {
+      "name": "C_alpha10",
+      "weighting": "binary",
+      "min_support": 1,
+      "alpha": 10.0
+    },
+    "selection_rule": "Validation NDCG@5, then Recall@5, five-supported rate, name.",
+    "chronological_split": {
+      "calendar_start": "2022-12-01 00:00:00",
+      "calendar_end_exclusive": "2023-12-10 00:00:00",
+      "train_end_exclusive": "2023-09-26 00:00:00",
+      "validation_end_exclusive": "2023-11-02 00:00:00",
+      "invoice_assignment": "Latest timestamp; complete invoices stay together.",
+      "invoices_crossing_cutoff": 0,
+      "periods": {
+        "train": {
+          "rows": 257793,
+          "invoices": 12775,
+          "customers": 3550,
+          "products": 3497,
+          "first_line": "2022-12-01 08:26:00",
+          "last_line": "2023-09-25 16:06:00"
+        },
+        "validation": {
+          "rows": 59978,
+          "invoices": 2398,
+          "customers": 1626,
+          "products": 2691,
+          "first_line": "2023-09-26 07:35:00",
+          "last_line": "2023-11-01 17:20:00"
+        },
+        "test": {
+          "rows": 80113,
+          "invoices": 3359,
+          "customers": 1883,
+          "products": 2762,
+          "first_line": "2023-11-02 08:44:00",
+          "last_line": "2023-12-09 12:50:00"
+        }
+      }
+    },
+    "validation_case_report": {
+      "held_out_merchandise_customers": 1622,
+      "evaluated_customers": 1177,
+      "evaluated_queries": 1177,
+      "relevant_held_out_products": 30401,
+      "excluded_evaluation_cases": 445,
+      "exclusion_reasons": {
+        "new_customer": 434,
+        "empty_target_after_seed_removal": 11,
+        "seed_not_in_historical_catalog": 0
+      },
+      "unseen_customer_rate": 0.2675709001233046,
+      "unseen_distinct_product_rate": 0.043559195830230824,
+      "unseen_product_interaction_rate": 0.03930040375834874,
+      "unseen_relevant_product_count": 1038,
+      "repeat_target_policy": "Retain previously purchased targets; exclude only the seed.",
+      "service_only_held_out_customers": 4
+    },
+    "test_case_report": {
+      "held_out_merchandise_customers": 1880,
+      "evaluated_customers": 1513,
+      "evaluated_queries": 1513,
+      "relevant_held_out_products": 36067,
+      "excluded_evaluation_cases": 367,
+      "exclusion_reasons": {
+        "new_customer": 353,
+        "empty_target_after_seed_removal": 14,
+        "seed_not_in_historical_catalog": 0
+      },
+      "unseen_customer_rate": 0.18776595744680852,
+      "unseen_distinct_product_rate": 0.018498367791077257,
+      "unseen_product_interaction_rate": 0.011048723057417135,
+      "unseen_relevant_product_count": 298,
+      "repeat_target_policy": "Retain previously purchased targets; exclude only the seed.",
+      "service_only_held_out_customers": 3
+    },
+    "validation_results": [
+      {
+        "Method": "A_binary",
+        "Mode": "collaborative_only",
+        "Precision@5": 0.08462192013593914,
+        "Recall@5": 0.0332786278480863,
+        "HitRate@5": 0.26423109600679695,
+        "NDCG@5": 0.09383896590276306,
+        "CatalogCoverage": 0.3456471935853379,
+        "QueryCoverage": 1.0,
+        "FiveSupportedRate": 1.0,
+        "AverageSupportedRecommendations": 5.0,
+        "AverageReturnedRecommendations": 5.0,
+        "FallbackUsageRate": 0.0,
+        "AverageSharedCustomerSupport": 65.34681393372982,
+        "EvaluatedQueries": 1177,
+        "RelevantHeldOutProducts": 30401
+      },
+      {
+        "Method": "B_min2",
+        "Mode": "collaborative_only",
+        "Precision@5": 0.08496176720475818,
+        "Recall@5": 0.03335359411326697,
+        "HitRate@5": 0.2659303313508921,
+        "NDCG@5": 0.09413224656737382,
+        "CatalogCoverage": 0.35137457044673537,
+        "QueryCoverage": 1.0,
+        "FiveSupportedRate": 1.0,
+        "AverageSupportedRecommendations": 5.0,
+        "AverageReturnedRecommendations": 5.0,
+        "FallbackUsageRate": 0.0,
+        "AverageSharedCustomerSupport": 65.40798640611725,
+        "EvaluatedQueries": 1177,
+        "RelevantHeldOutProducts": 30401
+      },
+      {
+        "Method": "B_min3",
+        "Mode": "collaborative_only",
+        "Precision@5": 0.08700084961767238,
+        "Recall@5": 0.03365099095254738,
+        "HitRate@5": 0.27102803738317754,
+        "NDCG@5": 0.09599041200361652,
+        "CatalogCoverage": 0.3447880870561283,
+        "QueryCoverage": 0.9991503823279524,
+        "FiveSupportedRate": 0.9966015293118097,
+        "AverageSupportedRecommendations": 4.988105352591334,
+        "AverageReturnedRecommendations": 4.988105352591334,
+        "FallbackUsageRate": 0.0,
+        "AverageSharedCustomerSupport": 65.82796797819792,
+        "EvaluatedQueries": 1177,
+        "RelevantHeldOutProducts": 30401
+      },
+      {
+        "Method": "B_min5",
+        "Mode": "collaborative_only",
+        "Precision@5": 0.08649107901444382,
+        "Recall@5": 0.03405623495409252,
+        "HitRate@5": 0.27102803738317754,
+        "NDCG@5": 0.09577538007652374,
+        "CatalogCoverage": 0.3115693012600229,
+        "QueryCoverage": 0.9864061172472387,
+        "FiveSupportedRate": 0.9779099405267629,
+        "AverageSupportedRecommendations": 4.911639762107052,
+        "AverageReturnedRecommendations": 4.911639762107052,
+        "FallbackUsageRate": 0.0,
+        "AverageSharedCustomerSupport": 67.015741221242,
+        "EvaluatedQueries": 1177,
+        "RelevantHeldOutProducts": 30401
+      },
+      {
+        "Method": "C_alpha2",
+        "Mode": "collaborative_only",
+        "Precision@5": 0.08836023789294854,
+        "Recall@5": 0.03501973865440165,
+        "HitRate@5": 0.27697536108751064,
+        "NDCG@5": 0.0980086992093863,
+        "CatalogCoverage": 0.3347651775486827,
+        "QueryCoverage": 1.0,
+        "FiveSupportedRate": 1.0,
+        "AverageSupportedRecommendations": 5.0,
+        "AverageReturnedRecommendations": 5.0,
+        "FallbackUsageRate": 0.0,
+        "AverageSharedCustomerSupport": 66.40985556499575,
+        "EvaluatedQueries": 1177,
+        "RelevantHeldOutProducts": 30401
+      },
+      {
+        "Method": "C_alpha5",
+        "Mode": "collaborative_only",
+        "Precision@5": 0.09141886151231984,
+        "Recall@5": 0.03582638775530895,
+        "HitRate@5": 0.28377230246389124,
+        "NDCG@5": 0.10028143439078495,
+        "CatalogCoverage": 0.3170103092783505,
+        "QueryCoverage": 1.0,
+        "FiveSupportedRate": 1.0,
+        "AverageSupportedRecommendations": 5.0,
+        "AverageReturnedRecommendations": 5.0,
+        "FallbackUsageRate": 0.0,
+        "AverageSharedCustomerSupport": 67.346474086661,
+        "EvaluatedQueries": 1177,
+        "RelevantHeldOutProducts": 30401
+      },
+      {
+        "Method": "C_alpha10",
+        "Mode": "collaborative_only",
+        "Precision@5": 0.09634664401019584,
+        "Recall@5": 0.03730608732503575,
+        "HitRate@5": 0.29566694987255737,
+        "NDCG@5": 0.1047178738550532,
+        "CatalogCoverage": 0.3015463917525773,
+        "QueryCoverage": 1.0,
+        "FiveSupportedRate": 1.0,
+        "AverageSupportedRecommendations": 5.0,
+        "AverageReturnedRecommendations": 5.0,
+        "FallbackUsageRate": 0.0,
+        "AverageSharedCustomerSupport": 68.45454545454545,
+        "EvaluatedQueries": 1177,
+        "RelevantHeldOutProducts": 30401
+      },
+      {
+        "Method": "D_log_frequency",
+        "Mode": "collaborative_only",
+        "Precision@5": 0.08275276125743439,
+        "Recall@5": 0.03356674894213251,
+        "HitRate@5": 0.24893797790994052,
+        "NDCG@5": 0.09194481665218013,
+        "CatalogCoverage": 0.3270332187857961,
+        "QueryCoverage": 1.0,
+        "FiveSupportedRate": 1.0,
+        "AverageSupportedRecommendations": 5.0,
+        "AverageReturnedRecommendations": 5.0,
+        "FallbackUsageRate": 0.0,
+        "AverageSharedCustomerSupport": 63.718436703483434,
+        "EvaluatedQueries": 1177,
+        "RelevantHeldOutProducts": 30401
+      },
+      {
+        "Method": "Popularity",
+        "Mode": "popularity",
+        "Precision@5": 0.06661002548853047,
+        "Recall@5": 0.014849481977171257,
+        "HitRate@5": 0.27102803738317754,
+        "NDCG@5": 0.07023983564599737,
+        "CatalogCoverage": 0.001718213058419244,
+        "QueryCoverage": 1.0,
+        "FiveSupportedRate": 0.0,
+        "AverageSupportedRecommendations": 0.0,
+        "AverageReturnedRecommendations": 5.0,
+        "FallbackUsageRate": 0.0,
+        "AverageSharedCustomerSupport": 0.0,
+        "EvaluatedQueries": 1177,
+        "RelevantHeldOutProducts": 30401
+      }
+    ],
+    "validation_assisted": {
+      "Method": "C_alpha10",
+      "Mode": "fallback_assisted",
+      "Precision@5": 0.09634664401019584,
+      "Recall@5": 0.03730608732503575,
+      "HitRate@5": 0.29566694987255737,
+      "NDCG@5": 0.1047178738550532,
+      "CatalogCoverage": 0.3015463917525773,
+      "QueryCoverage": 1.0,
+      "FiveSupportedRate": 1.0,
+      "AverageSupportedRecommendations": 5.0,
+      "AverageReturnedRecommendations": 5.0,
+      "FallbackUsageRate": 0.0,
+      "AverageSharedCustomerSupport": 68.45454545454545,
+      "EvaluatedQueries": 1177,
+      "RelevantHeldOutProducts": 30401
+    },
+    "test_results": [
+      {
+        "Method": "C_alpha10",
+        "Mode": "collaborative_only",
+        "Precision@5": 0.08089887640449478,
+        "Recall@5": 0.03285212961789262,
+        "HitRate@5": 0.2683410442828817,
+        "NDCG@5": 0.08951031144598134,
+        "CatalogCoverage": 0.33194790800775836,
+        "QueryCoverage": 1.0,
+        "FiveSupportedRate": 1.0,
+        "AverageSupportedRecommendations": 5.0,
+        "AverageReturnedRecommendations": 5.0,
+        "FallbackUsageRate": 0.0,
+        "AverageSharedCustomerSupport": 75.76563119629874,
+        "EvaluatedQueries": 1513,
+        "RelevantHeldOutProducts": 36067
+      },
+      {
+        "Method": "Popularity",
+        "Mode": "popularity",
+        "Precision@5": 0.06794448116325226,
+        "Recall@5": 0.019143174150373882,
+        "HitRate@5": 0.2690019828155982,
+        "NDCG@5": 0.07088437147526541,
+        "CatalogCoverage": 0.0016625103906899418,
+        "QueryCoverage": 1.0,
+        "FiveSupportedRate": 0.0,
+        "AverageSupportedRecommendations": 0.0,
+        "AverageReturnedRecommendations": 5.0,
+        "FallbackUsageRate": 0.0,
+        "AverageSharedCustomerSupport": 0.0,
+        "EvaluatedQueries": 1513,
+        "RelevantHeldOutProducts": 36067
+      },
+      {
+        "Method": "C_alpha10",
+        "Mode": "fallback_assisted",
+        "Precision@5": 0.08089887640449478,
+        "Recall@5": 0.03285212961789262,
+        "HitRate@5": 0.2683410442828817,
+        "NDCG@5": 0.08951031144598134,
+        "CatalogCoverage": 0.33194790800775836,
+        "QueryCoverage": 1.0,
+        "FiveSupportedRate": 1.0,
+        "AverageSupportedRecommendations": 5.0,
+        "AverageReturnedRecommendations": 5.0,
+        "FallbackUsageRate": 0.0,
+        "AverageSharedCustomerSupport": 75.76563119629874,
+        "EvaluatedQueries": 1513,
+        "RelevantHeldOutProducts": 36067
+      }
+    ],
+    "historical_catalog_sizes": {
+      "validation_training": 3492,
+      "test_training": 3609
+    }
+  },
+  "manual_similarity_examples": [
+    {
+      "StockCodeA": "85123A",
+      "ProductA": "WHITE HANGING HEART T-LIGHT HOLDER",
+      "StockCodeB": "21733",
+      "ProductB": "RED HANGING HEART T-LIGHT HOLDER",
+      "CustomersA": 856,
+      "CustomersB": 385,
+      "SharedCustomers": 312,
+      "ManualCosine": 0.5434847305904722,
+      "ProgrammaticCosine": 0.5434847305904736
+    },
+    {
+      "StockCodeA": "17028J",
+      "ProductA": "INCENSE BAZAAR PEACH",
+      "StockCodeB": "84795C",
+      "ProductB": "OCEAN STRIPE HAMMOCK",
+      "CustomersA": 1,
+      "CustomersB": 1,
+      "SharedCustomers": 1,
+      "ManualCosine": 1.0,
+      "ProgrammaticCosine": 1.0
+    }
+  ],
+  "examples": [
+    {
+      "status": "success",
+      "query": "WHITE HANGING HEART T-LIGHT HOLDER",
+      "matched_product": {
+        "stock_code": "85123A",
+        "product_name": "WHITE HANGING HEART T-LIGHT HOLDER",
+        "display_label": "WHITE HANGING HEART T-LIGHT HOLDER [85123A]",
+        "eligible": true
+      },
+      "recommendations": [
+        {
+          "rank": 1,
+          "stock_code": "21733",
+          "product_name": "RED HANGING HEART T-LIGHT HOLDER",
+          "cosine_similarity": 0.5434847305904722,
+          "shared_customers": 312,
+          "ranking_score": 0.5266063228081593,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 2,
+          "stock_code": "22804",
+          "product_name": "CANDLEHOLDER PINK HANGING HEART",
+          "cosine_similarity": 0.4930583631512317,
+          "shared_customers": 229,
+          "ranking_score": 0.4724283061156153,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 3,
+          "stock_code": "22470",
+          "product_name": "HEART OF WICKER LARGE",
+          "cosine_similarity": 0.41128050327603416,
+          "shared_customers": 265,
+          "ranking_score": 0.39632484861145106,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 4,
+          "stock_code": "22469",
+          "product_name": "HEART OF WICKER SMALL",
+          "cosine_similarity": 0.37981091673211304,
+          "shared_customers": 266,
+          "ranking_score": 0.3660496516331234,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 5,
+          "stock_code": "82482",
+          "product_name": "WOODEN PICTURE FRAME WHITE FINISH",
+          "cosine_similarity": 0.36291895293678095,
+          "shared_customers": 215,
+          "ranking_score": 0.3467892216951462,
+          "source": "collaborative_filtering"
+        }
+      ],
+      "fallback_recommendations": [],
+      "suggestions": [],
+      "warnings": []
+    },
+    {
+      "status": "success",
+      "query": "JUMBO BAG RED RETROSPOT",
+      "matched_product": {
+        "stock_code": "85099B",
+        "product_name": "JUMBO BAG RED RETROSPOT",
+        "display_label": "JUMBO BAG RED RETROSPOT [85099B]",
+        "eligible": true
+      },
+      "recommendations": [
+        {
+          "rank": 1,
+          "stock_code": "22386",
+          "product_name": "JUMBO BAG PINK POLKADOT",
+          "cosine_similarity": 0.5863899621466719,
+          "shared_customers": 285,
+          "ranking_score": 0.5665123363111916,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 2,
+          "stock_code": "85099F",
+          "product_name": "JUMBO BAG STRAWBERRY",
+          "cosine_similarity": 0.5500383461425409,
+          "shared_customers": 246,
+          "ranking_score": 0.5285524732463479,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 3,
+          "stock_code": "23203",
+          "product_name": "JUMBO BAG VINTAGE DOILY",
+          "cosine_similarity": 0.5438988803518754,
+          "shared_customers": 308,
+          "ranking_score": 0.5267951419760303,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 4,
+          "stock_code": "23199",
+          "product_name": "JUMBO BAG APPLES",
+          "cosine_similarity": 0.5349016342151407,
+          "shared_customers": 250,
+          "ranking_score": 0.5143284944376353,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 5,
+          "stock_code": "85099C",
+          "product_name": "JUMBO  BAG BAROQUE BLACK WHITE",
+          "cosine_similarity": 0.5104285315109784,
+          "shared_customers": 225,
+          "ranking_score": 0.4887081684679581,
+          "source": "collaborative_filtering"
+        }
+      ],
+      "fallback_recommendations": [],
+      "suggestions": [],
+      "warnings": []
+    },
+    {
+      "status": "success",
+      "query": "REGENCY CAKESTAND 3 TIER",
+      "matched_product": {
+        "stock_code": "22423",
+        "product_name": "REGENCY CAKESTAND 3 TIER",
+        "display_label": "REGENCY CAKESTAND 3 TIER [22423]",
+        "eligible": true
+      },
+      "recommendations": [
+        {
+          "rank": 1,
+          "stock_code": "22699",
+          "product_name": "ROSES REGENCY TEACUP AND SAUCER",
+          "cosine_similarity": 0.5258318577806395,
+          "shared_customers": 321,
+          "ranking_score": 0.509945698935303,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 2,
+          "stock_code": "22697",
+          "product_name": "GREEN REGENCY TEACUP AND SAUCER",
+          "cosine_similarity": 0.5086429303543669,
+          "shared_customers": 297,
+          "ranking_score": 0.4920747567271888,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 3,
+          "stock_code": "22698",
+          "product_name": "PINK REGENCY TEACUP AND SAUCER",
+          "cosine_similarity": 0.48855838160189435,
+          "shared_customers": 259,
+          "ranking_score": 0.4703963599810061,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 4,
+          "stock_code": "23245",
+          "product_name": "SET OF 3 REGENCY CAKE TINS",
+          "cosine_similarity": 0.46677495104405514,
+          "shared_customers": 301,
+          "ranking_score": 0.4517661101744713,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 5,
+          "stock_code": "23173",
+          "product_name": "REGENCY TEAPOT ROSES",
+          "cosine_similarity": 0.4535467573751948,
+          "shared_customers": 212,
+          "ranking_score": 0.433116723259195,
+          "source": "collaborative_filtering"
+        }
+      ],
+      "fallback_recommendations": [],
+      "suggestions": [],
+      "warnings": []
+    },
+    {
+      "status": "success",
+      "query": "WORLD WAR 2 GLIDERS ASSTD DESIGNS",
+      "matched_product": {
+        "stock_code": "84077",
+        "product_name": "WORLD WAR 2 GLIDERS ASSTD DESIGNS",
+        "display_label": "WORLD WAR 2 GLIDERS ASSTD DESIGNS [84077]",
+        "eligible": true
+      },
+      "recommendations": [
+        {
+          "rank": 1,
+          "stock_code": "21790",
+          "product_name": "VINTAGE SNAP CARDS",
+          "cosine_similarity": 0.2989720714869108,
+          "shared_customers": 111,
+          "ranking_score": 0.2742636358268355,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 2,
+          "stock_code": "21915",
+          "product_name": "RED  HARMONICA IN BOX",
+          "cosine_similarity": 0.2963396973807453,
+          "shared_customers": 97,
+          "ranking_score": 0.26864439856011485,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 3,
+          "stock_code": "21889",
+          "product_name": "WOODEN BOX OF DOMINOES",
+          "cosine_similarity": 0.2739957621561707,
+          "shared_customers": 88,
+          "ranking_score": 0.24603701091574512,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 4,
+          "stock_code": "21914",
+          "product_name": "BLUE HARMONICA IN BOX",
+          "cosine_similarity": 0.2740623548809737,
+          "shared_customers": 84,
+          "ranking_score": 0.244906785212785,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 5,
+          "stock_code": "22489",
+          "product_name": "PACK OF 12 TRADITIONAL CRAYONS",
+          "cosine_similarity": 0.25854486139836186,
+          "shared_customers": 69,
+          "ranking_score": 0.22581766375299958,
+          "source": "collaborative_filtering"
+        }
+      ],
+      "fallback_recommendations": [],
+      "suggestions": [],
+      "warnings": []
+    },
+    {
+      "status": "success",
+      "query": "POPCORN HOLDER",
+      "matched_product": {
+        "stock_code": "22197",
+        "product_name": "POPCORN HOLDER",
+        "display_label": "POPCORN HOLDER [22197]",
+        "eligible": true
+      },
+      "recommendations": [
+        {
+          "rank": 1,
+          "stock_code": "22198",
+          "product_name": "LARGE POPCORN HOLDER",
+          "cosine_similarity": 0.3135898568809239,
+          "shared_customers": 41,
+          "ranking_score": 0.2521016496493702,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 2,
+          "stock_code": "21080",
+          "product_name": "SET/20 RED RETROSPOT PAPER NAPKINS",
+          "cosine_similarity": 0.26866239412234005,
+          "shared_customers": 112,
+          "ranking_score": 0.24664088640739415,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 3,
+          "stock_code": "21212",
+          "product_name": "PACK OF 72 RETROSPOT CAKE CASES",
+          "cosine_similarity": 0.25965091893167697,
+          "shared_customers": 132,
+          "ranking_score": 0.24136564295057295,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 4,
+          "stock_code": "22086",
+          "product_name": "PAPER CHAIN KIT 50'S CHRISTMAS",
+          "cosine_similarity": 0.2562610066248069,
+          "shared_customers": 128,
+          "ranking_score": 0.237691368463589,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 5,
+          "stock_code": "22629",
+          "product_name": "SPACEBOY LUNCH BOX",
+          "cosine_similarity": 0.25965860117030515,
+          "shared_customers": 94,
+          "ranking_score": 0.23469142798085274,
+          "source": "collaborative_filtering"
+        }
+      ],
+      "fallback_recommendations": [],
+      "suggestions": [],
+      "warnings": []
+    }
+  ],
+  "search_and_cold_start_examples": [
+    {
+      "status": "success",
+      "query": "16020C",
+      "matched_product": {
+        "stock_code": "16020C",
+        "product_name": "CLEAR STATIONERY BOX SET",
+        "display_label": "CLEAR STATIONERY BOX SET [16020C]",
+        "eligible": true
+      },
+      "recommendations": [
+        {
+          "rank": 1,
+          "stock_code": "21814",
+          "product_name": "HEART T-LIGHT HOLDER",
+          "cosine_similarity": 0.30151134457776363,
+          "shared_customers": 1,
+          "ranking_score": 0.02741012223434215,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 2,
+          "stock_code": "23143",
+          "product_name": "ZINC WIRE KITCHEN ORGANISER",
+          "cosine_similarity": 0.2886751345948129,
+          "shared_customers": 1,
+          "ranking_score": 0.026243194054073903,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 3,
+          "stock_code": "20780",
+          "product_name": "BLACK EAR MUFF HEADPHONES",
+          "cosine_similarity": 0.2773500981126146,
+          "shared_customers": 1,
+          "ranking_score": 0.02521364528296496,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 4,
+          "stock_code": "82613A",
+          "product_name": "METAL SIGN,CUPCAKE SINGLE HOOK",
+          "cosine_similarity": 0.2773500981126146,
+          "shared_customers": 1,
+          "ranking_score": 0.02521364528296496,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 5,
+          "stock_code": "21476",
+          "product_name": "STEEL SWEETHEART ROUND TABLE CREAM",
+          "cosine_similarity": 0.2672612419124244,
+          "shared_customers": 1,
+          "ranking_score": 0.024296476537493127,
+          "source": "collaborative_filtering"
+        }
+      ],
+      "fallback_recommendations": [],
+      "suggestions": [],
+      "warnings": [
+        "Rare product: overlap evidence may be unreliable."
+      ]
+    },
+    {
+      "status": "success",
+      "query": "WRAP, CAROUSEL",
+      "matched_product": {
+        "stock_code": "16156L",
+        "product_name": "WRAP CAROUSEL",
+        "display_label": "WRAP CAROUSEL [16156L]",
+        "eligible": true
+      },
+      "recommendations": [
+        {
+          "rank": 1,
+          "stock_code": "22045",
+          "product_name": "SPACEBOY GIFT WRAP",
+          "cosine_similarity": 0.19936305570722498,
+          "shared_customers": 10,
+          "ranking_score": 0.09968152785361249,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 2,
+          "stock_code": "22711",
+          "product_name": "WRAP CIRCUS PARADE",
+          "cosine_similarity": 0.20566979869162433,
+          "shared_customers": 8,
+          "ranking_score": 0.0914087994184997,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 3,
+          "stock_code": "22704",
+          "product_name": "WRAP RED APPLES",
+          "cosine_similarity": 0.19218663979154194,
+          "shared_customers": 9,
+          "ranking_score": 0.09103577674336197,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 4,
+          "stock_code": "22432",
+          "product_name": "WATERING CAN PINK BUNNY",
+          "cosine_similarity": 0.17365588485279143,
+          "shared_customers": 9,
+          "ranking_score": 0.0822580507197433,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 5,
+          "stock_code": "22551",
+          "product_name": "PLASTERS IN TIN SPACEBOY",
+          "cosine_similarity": 0.14489999662897945,
+          "shared_customers": 11,
+          "ranking_score": 0.07589999823422733,
+          "source": "collaborative_filtering"
+        }
+      ],
+      "fallback_recommendations": [],
+      "suggestions": [],
+      "warnings": []
+    },
+    {
+      "status": "ambiguous_product",
+      "query": "HEART T-LIGHT HOLDER",
+      "matched_product": null,
+      "recommendations": [],
+      "fallback_recommendations": [],
+      "suggestions": [
+        {
+          "stock_code": "21814",
+          "product_name": "HEART T-LIGHT HOLDER",
+          "display_label": "HEART T-LIGHT HOLDER [21814]",
+          "eligible": true
+        },
+        {
+          "stock_code": "85118",
+          "product_name": "HEART T-LIGHT HOLDER",
+          "display_label": "HEART T-LIGHT HOLDER [85118]",
+          "eligible": true
+        }
+      ],
+      "warnings": [
+        "Several products match. Select a StockCode."
+      ]
+    },
+    {
+      "status": "success",
+      "query": "white hanging heart t-light holder",
+      "matched_product": {
+        "stock_code": "85123A",
+        "product_name": "WHITE HANGING HEART T-LIGHT HOLDER",
+        "display_label": "WHITE HANGING HEART T-LIGHT HOLDER [85123A]",
+        "eligible": true
+      },
+      "recommendations": [
+        {
+          "rank": 1,
+          "stock_code": "21733",
+          "product_name": "RED HANGING HEART T-LIGHT HOLDER",
+          "cosine_similarity": 0.5434847305904722,
+          "shared_customers": 312,
+          "ranking_score": 0.5266063228081593,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 2,
+          "stock_code": "22804",
+          "product_name": "CANDLEHOLDER PINK HANGING HEART",
+          "cosine_similarity": 0.4930583631512317,
+          "shared_customers": 229,
+          "ranking_score": 0.4724283061156153,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 3,
+          "stock_code": "22470",
+          "product_name": "HEART OF WICKER LARGE",
+          "cosine_similarity": 0.41128050327603416,
+          "shared_customers": 265,
+          "ranking_score": 0.39632484861145106,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 4,
+          "stock_code": "22469",
+          "product_name": "HEART OF WICKER SMALL",
+          "cosine_similarity": 0.37981091673211304,
+          "shared_customers": 266,
+          "ranking_score": 0.3660496516331234,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 5,
+          "stock_code": "82482",
+          "product_name": "WOODEN PICTURE FRAME WHITE FINISH",
+          "cosine_similarity": 0.36291895293678095,
+          "shared_customers": 215,
+          "ranking_score": 0.3467892216951462,
+          "source": "collaborative_filtering"
+        }
+      ],
+      "fallback_recommendations": [],
+      "suggestions": [],
+      "warnings": []
+    },
+    {
+      "status": "success",
+      "query": "85099B",
+      "matched_product": {
+        "stock_code": "85099B",
+        "product_name": "JUMBO BAG RED RETROSPOT",
+        "display_label": "JUMBO BAG RED RETROSPOT [85099B]",
+        "eligible": true
+      },
+      "recommendations": [
+        {
+          "rank": 1,
+          "stock_code": "22386",
+          "product_name": "JUMBO BAG PINK POLKADOT",
+          "cosine_similarity": 0.5863899621466719,
+          "shared_customers": 285,
+          "ranking_score": 0.5665123363111916,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 2,
+          "stock_code": "85099F",
+          "product_name": "JUMBO BAG STRAWBERRY",
+          "cosine_similarity": 0.5500383461425409,
+          "shared_customers": 246,
+          "ranking_score": 0.5285524732463479,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 3,
+          "stock_code": "23203",
+          "product_name": "JUMBO BAG VINTAGE DOILY",
+          "cosine_similarity": 0.5438988803518754,
+          "shared_customers": 308,
+          "ranking_score": 0.5267951419760303,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 4,
+          "stock_code": "23199",
+          "product_name": "JUMBO BAG APPLES",
+          "cosine_similarity": 0.5349016342151407,
+          "shared_customers": 250,
+          "ranking_score": 0.5143284944376353,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 5,
+          "stock_code": "85099C",
+          "product_name": "JUMBO  BAG BAROQUE BLACK WHITE",
+          "cosine_similarity": 0.5104285315109784,
+          "shared_customers": 225,
+          "ranking_score": 0.4887081684679581,
+          "source": "collaborative_filtering"
+        }
+      ],
+      "fallback_recommendations": [],
+      "suggestions": [],
+      "warnings": []
+    },
+    {
+      "status": "product_not_found",
+      "query": "WHITE HANGNG HEART T-LIGHT HOLDER",
+      "matched_product": null,
+      "recommendations": [],
+      "fallback_recommendations": [],
+      "suggestions": [
+        {
+          "stock_code": "85123A",
+          "product_name": "WHITE HANGING HEART T-LIGHT HOLDER",
+          "display_label": "WHITE HANGING HEART T-LIGHT HOLDER [85123A]",
+          "eligible": true
+        },
+        {
+          "stock_code": "21733",
+          "product_name": "RED HANGING HEART T-LIGHT HOLDER",
+          "display_label": "RED HANGING HEART T-LIGHT HOLDER [21733]",
+          "eligible": true
+        },
+        {
+          "stock_code": "22804",
+          "product_name": "CANDLEHOLDER PINK HANGING HEART",
+          "display_label": "CANDLEHOLDER PINK HANGING HEART [22804]",
+          "eligible": true
+        },
+        {
+          "stock_code": "84978",
+          "product_name": "HANGING HEART JAR T-LIGHT HOLDER",
+          "display_label": "HANGING HEART JAR T-LIGHT HOLDER [84978]",
+          "eligible": true
+        }
+      ],
+      "warnings": [
+        "Product not found. Select a suggestion or enter a specific code."
+      ]
+    },
+    {
+      "status": "product_not_found",
+      "query": "ZZZZZ NONEXISTENT PRODUCT 123456789",
+      "matched_product": null,
+      "recommendations": [],
+      "fallback_recommendations": [],
+      "suggestions": [],
+      "warnings": [
+        "Product not found. Select a suggestion or enter a specific code."
+      ]
+    },
+    {
+      "query": "",
+      "matched_product": null,
+      "recommendations": [],
+      "fallback_recommendations": [],
+      "suggestions": [],
+      "warnings": [
+        "Enter a nonempty product name/code and a boolean fallback option."
+      ],
+      "status": "invalid_input"
+    },
+    {
+      "status": "excluded_product",
+      "query": "POSTAGE",
+      "matched_product": {
+        "stock_code": "POST",
+        "product_name": "POSTAGE",
+        "display_label": "POSTAGE [POST]",
+        "eligible": false
+      },
+      "recommendations": [],
+      "fallback_recommendations": [],
+      "suggestions": [],
+      "warnings": [
+        "This is a service or administrative entry."
+      ]
+    },
+    {
+      "status": "partial_results",
+      "query": "21655",
+      "matched_product": {
+        "stock_code": "21655",
+        "product_name": "HANGING RIDGE GLASS T-LIGHT HOLDER",
+        "display_label": "HANGING RIDGE GLASS T-LIGHT HOLDER [21655]",
+        "eligible": true
+      },
+      "recommendations": [
+        {
+          "rank": 1,
+          "stock_code": "79323B",
+          "product_name": "BLACK CHERRY LIGHTS",
+          "cosine_similarity": 1.0,
+          "shared_customers": 1,
+          "ranking_score": 0.09090909090909091,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 2,
+          "stock_code": "79323P",
+          "product_name": "PINK CHERRY LIGHTS",
+          "cosine_similarity": 1.0,
+          "shared_customers": 1,
+          "ranking_score": 0.09090909090909091,
+          "source": "collaborative_filtering"
+        },
+        {
+          "rank": 3,
+          "stock_code": "85232B",
+          "product_name": "SET OF 3 BABUSHKA STACKING TINS",
+          "cosine_similarity": 0.3779644730092272,
+          "shared_customers": 1,
+          "ranking_score": 0.034360406637202474,
+          "source": "collaborative_filtering"
+        }
+      ],
+      "fallback_recommendations": [
+        {
+          "rank": 1,
+          "stock_code": "22423",
+          "product_name": "REGENCY CAKESTAND 3 TIER",
+          "cosine_similarity": null,
+          "shared_customers": null,
+          "ranking_score": null,
+          "source": "popularity_fallback",
+          "purchasing_customers": 881
+        },
+        {
+          "rank": 2,
+          "stock_code": "85123A",
+          "product_name": "WHITE HANGING HEART T-LIGHT HOLDER",
+          "cosine_similarity": null,
+          "shared_customers": null,
+          "ranking_score": null,
+          "source": "popularity_fallback",
+          "purchasing_customers": 856
+        }
+      ],
+      "suggestions": [],
+      "warnings": [
+        "Rare product: overlap evidence may be unreliable.",
+        "Only 3 supported collaborative matches are available."
+      ]
+    }
+  ],
+  "full_catalog_coverage": {
+    "CatalogProducts": 3660,
+    "QueryCoverage": 1.0,
+    "FiveSupportedRate": 0.9986338797814208,
+    "AverageSupportedAt5": 4.997267759562842,
+    "NoSupportedNeighbors": 0,
+    "FewerThanFiveSupported": 5
+  },
+  "reload_all_neighbor_values_equal": true,
+  "artifact_sizes_bytes": {
+    "product_catalog.csv": 660539,
+    "product_index.json": 117823,
+    "recommendation_config.json": 501,
+    "product_neighbors.npz": 997202,
+    "recommendation_metadata.json": 13535,
+    "product_aliases.json": 201116
+  },
+  "performance_seconds": {
+    "catalog_construction": 3.0696028000093065,
+    "interaction_matrix_construction_all_three": 1.5330786099657416,
+    "offline_evaluation": 129.150693938951,
+    "recommendation_preparation": 6.750477435009088,
+    "initial_artifact_loading": 0.2372572380118072,
+    "average_warm_query_100_calls": 0.0044467261101817715
+  },
+  "evaluation_checkpoint_reused": true,
+  "max_top_n": 20,
+  "business_insights": [
+    {
+      "topic": "Product identity",
+      "evidence": "210 codes have multiple original names; 28 normalized names map to multiple codes.",
+      "proposed_action": "Use code-disambiguated search to reduce catalog confusion.",
+      "limitation": "Different codes are not proven interchangeable."
+    },
+    {
+      "topic": "Service filtering",
+      "evidence": "1544 service rows across 5 codes are excluded.",
+      "proposed_action": "Keep charges out of product discovery.",
+      "limitation": "Original gross-purchase/segmentation histories stay unchanged."
+    },
+    {
+      "topic": "Sparse purchase history",
+      "evidence": "Matrix sparsity is 98.32%; 266,224 customer/product histories are observed.",
+      "proposed_action": "Use sparse storage and evidence-aware results.",
+      "limitation": "An unobserved item is not a disliked item."
+    },
+    {
+      "topic": "Rare items",
+      "evidence": "178 merchandise products have one purchasing customer.",
+      "proposed_action": "Flag weak histories and keep fallback labels explicit.",
+      "limitation": "Perfect cosine can rest on one customer."
+    },
+    {
+      "topic": "Ranking selection",
+      "evidence": "Validation selected C_alpha10 from eight prespecified collaborative candidates.",
+      "proposed_action": "Favor supported overlap when proposing cross-sell pilots.",
+      "limitation": "The tested alpha grid is modest, not exhaustive."
+    },
+    {
+      "topic": "Ranking quality",
+      "evidence": "Test NDCG@5 is 0.0895 versus popularity 0.0709.",
+      "proposed_action": "Pilot the ranked list and measure prospective outcomes.",
+      "limitation": "Offline next-invoice relevance is not causal uplift."
+    },
+    {
+      "topic": "Relevant items per display",
+      "evidence": "Test Precision@5 is 8.09% versus popularity 6.79%.",
+      "proposed_action": "Measure usefulness of the five product positions.",
+      "limitation": "No calibrated purchase probabilities are produced."
+    },
+    {
+      "topic": "Hit-rate trade-off",
+      "evidence": "Test Hit Rate@5 is 26.83%; popularity is 26.90%.",
+      "proposed_action": "Track several metrics before choosing deployment targets.",
+      "limitation": "The method does not improve every metric."
+    },
+    {
+      "topic": "Catalog discovery",
+      "evidence": "Held-out catalog coverage is 33.19% versus popularity 0.17%.",
+      "proposed_action": "Consider broader product exposure in discovery experiments.",
+      "limitation": "Coverage does not establish sales or fairness."
+    },
+    {
+      "topic": "New-customer exposure",
+      "evidence": "18.78% of held-out merchandise customers lack historical purchases.",
+      "proposed_action": "Provide product-search/popularity entry points for new shoppers.",
+      "limitation": "Returning-customer evaluation excludes these cases."
+    },
+    {
+      "topic": "Inventory hypotheses",
+      "evidence": "JUMBO BAG RED RETROSPOT has five supported product-to-product neighbors.",
+      "proposed_action": "Review co-purchased product availability and possible bundles.",
+      "limitation": "No stock status, substitution or bundle uplift is known."
+    },
+    {
+      "topic": "Evidence coverage",
+      "evidence": "99.86% of the full merchandise catalog receives five supported neighbors.",
+      "proposed_action": "Expose partial-result and fallback states clearly.",
+      "limitation": "Historical merchandise eligibility is not current inventory availability."
+    }
+  ]
+}

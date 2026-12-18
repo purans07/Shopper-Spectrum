@@ -68,10 +68,10 @@ DATA_REQUIREMENTS.md   Excluded-data and regeneration notes
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements-lock.txt
+python -m pip install -r requirements.txt
 ```
 
-See [DATA_REQUIREMENTS.md](DATA_REQUIREMENTS.md). Supply an authorized copy of the source dataset and regenerate private processed files and model artifacts before running the complete application. This candidate is not claimed to run immediately after cloning.
+See [DATA_REQUIREMENTS.md](DATA_REQUIREMENTS.md) and [the Streamlit deployment note](docs/streamlit_deployment.md). The public candidate contains reviewed inference artifacts and aggregate reports, while the original dataset and customer-level exports remain excluded.
 
 ## Testing
 
@@ -79,7 +79,7 @@ The private project’s verified suite recorded 229 passing tests. Tests in this
 
 ## Limitations and future work
 
-The data is historical, cancellations are not fully reconciled, cold-start products remain, and no live inventory or public deployment is included. Future work could add hybrid recommendations, incremental updates, monitoring, churn modeling and customer lifetime-value analysis.
+The data is historical, cancellations are not fully reconciled, cold-start products remain, and customer-level exploratory visuals are withheld from the public deployment. Future work could add hybrid recommendations, incremental updates, monitoring, churn modeling and customer lifetime-value analysis.
 
 ## Author
 

@@ -1,0 +1,18 @@
+{
+  "model_version": "1.0.0",
+  "max_top_n": 20,
+  "ranking_policy": {
+    "name": "C_alpha10",
+    "weighting": "binary",
+    "min_support": 1,
+    "alpha": 10.0
+  },
+  "tie_breaking": [
+    "ranking_score desc",
+    "shared_customers desc",
+    "cosine desc",
+    "StockCode asc"
+  ],
+  "display_name_policy": "Prefer distinct normalized names, then duplicate-name codes if necessary.",
+  "fallback_policy": "Optional distinct-customer popularity; separate output, null similarity/support/score."
+}

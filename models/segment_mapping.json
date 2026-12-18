@@ -1,0 +1,69 @@
+{
+  "model_version": "1.0.0",
+  "clusters": {
+    "0": {
+      "segment": "At-Risk",
+      "description": "Customers with the longest recorded inactivity and relatively low frequency/spending; not confirmed churn.",
+      "business_recommendations": [
+        "Consider re-engagement outreach",
+        "Request customer feedback",
+        "Test relevant win-back offers"
+      ],
+      "limitations": "Gross spending is not net revenue, profitability or lifetime value; actions are proposals, not proven effects.",
+      "cluster_id": 0,
+      "typical_behaviour": {
+        "Recency_median": 255.0,
+        "Frequency_median": 1.0,
+        "Monetary_median": 298.0
+      }
+    },
+    "2": {
+      "segment": "High-Value",
+      "description": "Comparatively recent customers with the highest frequency and gross spending.",
+      "business_recommendations": [
+        "Consider VIP loyalty rewards",
+        "Offer relevant early access",
+        "Review major-account retention needs"
+      ],
+      "limitations": "Gross spending is not net revenue, profitability or lifetime value; actions are proposals, not proven effects.",
+      "cluster_id": 2,
+      "typical_behaviour": {
+        "Recency_median": 9.0,
+        "Frequency_median": 12.0,
+        "Monetary_median": 4628.52
+      }
+    },
+    "1": {
+      "segment": "Regular",
+      "description": "Relatively recent repeat purchasers with moderate frequency and gross spending.",
+      "business_recommendations": [
+        "Consider loyalty points",
+        "Test relevant cross-selling offers",
+        "Evaluate repeat-purchase incentives"
+      ],
+      "limitations": "Gross spending is not net revenue, profitability or lifetime value; actions are proposals, not proven effects.",
+      "cluster_id": 1,
+      "typical_behaviour": {
+        "Recency_median": 29.0,
+        "Frequency_median": 4.0,
+        "Monetary_median": 1339.43
+      }
+    },
+    "3": {
+      "segment": "Occasional",
+      "description": "Lower-frequency, lower-spending customers, more recent than the inactive group.",
+      "business_recommendations": [
+        "Consider product discovery campaigns",
+        "Test relevant purchase reminders",
+        "Evaluate second-purchase incentives"
+      ],
+      "limitations": "Gross spending is not net revenue, profitability or lifetime value; actions are proposals, not proven effects.",
+      "cluster_id": 3,
+      "typical_behaviour": {
+        "Recency_median": 50.0,
+        "Frequency_median": 1.0,
+        "Monetary_median": 348.6
+      }
+    }
+  }
+}

@@ -19,18 +19,22 @@ def render():
         st.caption("Silhouette measures separation and cohesion. There are no ground-truth labels for classification accuracy.")
         st.write("Mean adjusted Rand index (ARI) across initializations and subsamples")
         st.write(f"Initialization {s['phase5_stability']['InitializationMeanARI']:.4f}  ·  Subsampling {s['phase5_stability']['SubsamplingMeanARI']:.4f}")
-        d=load("data/processed/customer_segments.csv").drop(columns="CustomerID")
-        d["Log spend"]=np.log1p(d.Monetary)
-        chart("Customer segments · drag to rotate, scroll to zoom",px.scatter_3d(d,x="Recency",y="Frequency",z="Log spend",
-              hover_data=["Monetary"],color="Segment",color_discrete_map=COLORS).update_traces(marker_size=3),500)
-        st.caption("Log spend uses ln(1 + Monetary). Click a segment in the legend to toggle it.")
+        try:
+            d=load("data/processed/customer_segments.csv").drop(columns="CustomerID")
+        except (OSError,ValueError,KeyError):
+            d=None
+            st.info("The interactive customer-level 3D plot is disabled in the public deployment because customer-level exports are not published. Aggregate segment profiles remain available below.")
+        if d is not None:
+            d["Log spend"]=np.log1p(d.Monetary)
+            chart("Customer segments · drag to rotate, scroll to zoom",px.scatter_3d(d,x="Recency",y="Frequency",z="Log spend",
+                  hover_data=["Monetary"],color="Segment",color_discrete_map=COLORS).update_traces(marker_size=3),500)
+            st.caption("Log spend uses ln(1 + Monetary). Click a segment in the legend to toggle it.")
         ex=table("cluster_selection/kmeans_experiments").query("Pipeline=='E'")
         chart("Elbow method · Pipeline E",px.line(ex,x="K",y="Inertia",markers=True))
         chart("Silhouette by cluster count",px.line(ex.dropna(subset=["Silhouette"]),x="K",y="Silhouette",markers=True))
-        st.markdown("**Median profile by segment**")
-        st.dataframe(d.groupby("Segment")[m["feature_order"]].median())
-        for k in m["feature_order"]:
-            chart(k+" distribution",px.box(d,x="Segment",y=k,color="Segment",color_discrete_map=COLORS,points=False,log_y=k!="Recency").update_layout(showlegend=False))
+        st.markdown("**Aggregate profile by segment**")
+        profiles=table("segmentation/cluster_profiles")
+        st.dataframe(profiles[["Segment"]+[f+"_median" for f in m["feature_order"]]+["Customers","CustomerSharePct"]].set_index("Segment"))
     with b:
         r=report("recommendation")
         v=r["matrix_statistics"]
